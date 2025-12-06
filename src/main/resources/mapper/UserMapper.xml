@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vegbean.mytoutiao.mapper.UserMapper">
+
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" resultType="com.vegbean.mytoutiao.entity.User">
+        SELECT id, username, password, avatar, create_time, update_time, status
+        FROM user
+        WHERE username = #{username}
+    </select>
+
+    <!-- 根据用户ID查询用户 -->
+    <select id="selectById" resultType="com.vegbean.mytoutiao.entity.User">
+        SELECT id, username, password, avatar, create_time, update_time, status
+        FROM user
+        WHERE id = #{id}
+    </select>
+
+    <!-- 插入新用户 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, avatar, status, create_time, update_time)
+        VALUES (#{username}, #{password}, #{avatar}, #{status}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <!-- 根据用户ID更新用户信息 -->
+    <update id="updateById">
+        UPDATE user
+        SET 
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            update_time = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+</mapper>

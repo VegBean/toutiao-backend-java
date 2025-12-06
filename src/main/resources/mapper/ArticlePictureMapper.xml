@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vegbean.mytoutiao.mapper.ArticlePictureMapper">
+
+    <!-- 根据文章ID查询所有关联图片 -->
+    <select id="selectByArticleId" resultType="com.vegbean.mytoutiao.entity.ArticlePicture">
+        SELECT id, article_id, picture_url, sort
+        FROM article_picture
+        WHERE article_id = #{articleId}
+        ORDER BY sort ASC
+    </select>
+
+    <!-- 批量插入文章图片 -->
+    <insert id="batchInsert">
+        INSERT INTO article_picture (article_id, picture_url, sort) VALUES
+        <foreach collection="pictures" item="picture" separator=",">
+            (#{picture.articleId}, #{picture.pictureUrl}, #{picture.sort})
+        </foreach>
+    </insert>
+
+    <!-- 根据文章ID删除所有关联图片 -->
+    <delete id="deleteByArticleId">
+        DELETE FROM article_picture
+        WHERE article_id = #{articleId}
+    </delete>
+
+</mapper>

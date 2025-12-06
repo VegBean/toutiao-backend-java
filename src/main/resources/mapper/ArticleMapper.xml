@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vegbean.mytoutiao.mapper.ArticleMapper">
+
+    <!-- 根据文章ID查询文章 -->
+    <select id="selectById" resultType="com.vegbean.mytoutiao.entity.Article">
+        SELECT id, user_id, title,content, cover_image,create_time, update_time, status
+        FROM article
+        WHERE id = #{id}
+    </select>
+
+    <!-- 插入新文章 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO article (user_id, content, status, title, cover_image, create_time, update_time)
+        VALUES (#{userId}, #{content}, #{status}, #{title}, #{coverImage}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <!-- 更新文章内容 -->
+    <update id="updateById">
+        UPDATE article
+        SET content = #{content},
+            status = #{status},
+            title = #{title},
+            cover_image = #{coverImage},
+            update_time = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <!-- 按时间倒序查询文章列表 -->
+    <select id="selectListOrderByCreateTimeDesc" resultType="com.vegbean.mytoutiao.entity.Article">
+        SELECT id, user_id,title, content, cover_image,create_time, update_time, status
+        FROM article
+        WHERE status = 1
+        ORDER BY create_time DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 按时间正序查询文章列表 -->
+    <select id="selectListOrderByCreateTimeAsc" resultType="com.vegbean.mytoutiao.entity.Article">
+        SELECT id, user_id,title, content, cover_image,create_time, update_time, status
+        FROM article
+        WHERE status = 1
+        ORDER BY create_time ASC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 根据用户ID查询文章列表 -->
+    <select id="selectByUserId" resultType="com.vegbean.mytoutiao.entity.Article">
+        SELECT id, user_id, title, content, cover_image, create_time, update_time, status
+        FROM article
+        WHERE user_id = #{userId} AND status != 2
+        ORDER BY create_time DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 根据文章ID删除文章 -->
+    <delete id="deleteById">
+        DELETE FROM article
+        WHERE id = #{id}
+    </delete>
+
+</mapper>
